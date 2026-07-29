@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Week 3 Assignment: Dynamic Greeting</title>
+   <link rel="stylesheet" href="style.css">
+       
+</head>
+<body>
+
+    <div class="card">
+        <h2>Interactive Greeter</h2>
+
+        <label for="userName">Enter your name:</label>
+        <input type="text" id="userName" placeholder="e.g., Alex">
+
+        <label for="timeOfDay">Time of day:</label>
+        <input type="text" id="timeOfDay" placeholder="e.g., morning, afternoon, evening">
+
+        <button id="greetBtn">Generate Greeting</button>
+
+        <p id="output"></p>
+    </div>
+
+    <script>
+        // AI-generated function
+        function generateCustomGreeting(name, time) {
+            if (!time) {
+                time = "day";
+            }
+
+            return `Good ${time}, ${name}! Welcome back to JavaScript class.`;
+        }
+
+        // Select the HTML elements
+        const userName = document.getElementById("userName");
+        const timeOfDay = document.getElementById("timeOfDay");
+        const greetBtn = document.getElementById("greetBtn");
+        const output = document.getElementById("output");
+
+        // Add a click event listener
+        greetBtn.addEventListener("click", function () {
+
+            // Get the values from the inputs
+            const name = userName.value;
+            const time = timeOfDay.value;
+
+            // Call the function
+            const greeting = generateCustomGreeting(name, time);
+
+            // Display the greeting
+            output.textContent = greeting;
+        });
+    </script>
+
+</body>
+</html>
